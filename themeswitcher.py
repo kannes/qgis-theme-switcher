@@ -81,5 +81,6 @@ class ThemeSwitcher(Translatable):
 
         Remove the toolbar and close the dialog.
         """
+        self.themeConfig.disconnectSignals()
         self.toolbar.parentWidget().removeToolBar(self.toolbar)
         self.dialog.close()

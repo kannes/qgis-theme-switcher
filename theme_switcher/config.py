@@ -111,3 +111,13 @@ class ThemeConfig(QtCore.QObject, Translatable):
         for theme in self.themes:
             if self.mapThemeCollection.mapThemeState(theme) == currentState:
                 return theme
+
+    def disconnectSignals(self):
+        QgsProject.instance().cleared.disconnect(self.load)
+        QgsProject.instance().readProject.disconnect(self.load)
+
+        layerTreeRoot = QgsProject.instance().layerTreeRoot()
+        layerTreeRoot.visibilityChanged.disconnect(self.loadThemes)
+
+        mapThemeCollection = QgsProject.instance().mapThemeCollection()
+        mapThemeCollection.mapThemesChanged.disconnect(self.loadThemes)
